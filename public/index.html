@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zoth OSINT v2.0 — Sovereign Open-Source Intelligence Engine &amp; 24-Tool Orchestrator | NullAI</title>
+  <title>Zoth OSINT v2.1 — Sovereign Open-Source Intelligence Engine &amp; 24-Tool Orchestrator | NullAI</title>
   <meta name="description" content="In-house sovereign OSINT workstation &amp; 24-tool open-source intelligence orchestrator (Sherlock, Maigret, Subfinder, Amass, Shodan InternetDB, ExifTool, Holehe) with Blockchain Wallet RPC, E.164 Phone Recon, Wayback CDX, STIX 2.1 CTI &amp; Obsidian .canvas export." />
   <link rel="canonical" href="https://osint.nullai.tech/" />
 
   <!-- OpenGraph & Twitter Cards -->
-  <meta property="og:title" content="Zoth OSINT v2.0 — Sovereign Open-Source Intelligence Engine &amp; Orchestrator" />
+  <meta property="og:title" content="Zoth OSINT v2.1 — Sovereign Open-Source Intelligence Engine &amp; Orchestrator" />
   <meta property="og:description" content="Zero-telemetry multi-pivot OSINT workstation uniting Domain/IP/Username/Email/Wallet/Phone/EXIF recon with the top 24 open-source OSINT tools, STIX 2.1 CTI bundles, and Obsidian .canvas link analysis." />
   <meta property="og:url" content="https://osint.nullai.tech/" />
   <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@1nc0gn30" />
   <meta name="twitter:creator" content="@1nc0gn30" />
-  <meta name="twitter:title" content="Zoth OSINT v2.0 — Sovereign OSINT Engine &amp; 24-Tool Orchestrator" />
+  <meta name="twitter:title" content="Zoth OSINT v2.1 — Sovereign OSINT Engine &amp; 24-Tool Orchestrator" />
   <meta name="twitter:description" content="Unites native zero-key OSINT recon (Domain, IP, Username, Email, Crypto Wallet, Phone, Wayback CDX) with Sherlock, Maigret, Subfinder, Amass, Holehe, STIX 2.1 &amp; Obsidian .canvas export." />
   <meta name="twitter:image" content="https://nullai.tech/Banner.png" />
 
@@ -32,11 +32,11 @@
     "@graph": [
       {
         "@type": ["WebApplication", "SoftwareApplication"],
-        "name": "Zoth OSINT v2.0 — Sovereign Open-Source Intelligence Workstation",
+        "name": "Zoth OSINT v2.1 — Sovereign Open-Source Intelligence Workstation",
         "url": "https://osint.nullai.tech/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, ZothOS, Web Browser",
-        "softwareVersion": "2.0.0",
+        "softwareVersion": "2.1",
         "creator": {
           "@type": "Person",
           "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
@@ -59,10 +59,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does Zoth OSINT v2.0 do?",
+            "name": "What does Zoth OSINT v2.1 do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Zoth OSINT v2.0 combines an in-house zero-key reconnaissance engine (Domain DNS/SPF/DMARC/TLS, crt.sh Certificate Transparency subdomains, Wayback Machine CDX archives, Shodan InternetDB open ports & CVEs, Username/GitHub SSH/PGP/commit email extraction, OpenPGP/Gravatar email recon, Solana/Ethereum/Bitcoin Wallet RPC inspection, ITU-T E.164 & NANPA phone geolocation, and binary EXIF/hash forensics) with a live orchestrator for the top 24 open-source OSINT tools, SQLite case persistence, OASIS STIX 2.1 CTI export, and Obsidian JSON Canvas (.canvas) link-graph export."
+              "text": "Zoth OSINT v2.1 combines an in-house zero-key reconnaissance engine (Domain DNS/SPF/DMARC/TLS, crt.sh Certificate Transparency subdomains, Wayback Machine CDX archives, Shodan InternetDB open ports & CVEs, Username/GitHub SSH/PGP/commit email extraction, OpenPGP/Gravatar email recon, Solana/Ethereum/Bitcoin Wallet RPC inspection, ITU-T E.164 & NANPA phone geolocation, and binary EXIF/hash forensics) with a live orchestrator for the top 24 open-source OSINT tools, SQLite case persistence, OASIS STIX 2.1 CTI export, and Obsidian JSON Canvas (.canvas) link-graph export."
             }
           },
           {
@@ -603,10 +603,11 @@
         <button class="btn btn-purple" id="exportStixBtn" type="button">⬇ STIX 2.1 .JSON</button>
         <button class="btn" id="exportGexfBtn" type="button">⬇ GEPHI .GEXF</button>
         <button class="btn" id="exportDossierBtn" type="button">⬇ DOSSIER .MD</button>
+        <button class="btn" id="copyInvestigationLinkBtn" type="button" aria-label="Copy shareable investigation link">⧉ COPY INVESTIGATION LINK</button>
         <div id="zoth-coffee-support-bar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span style="padding:5px 9px;border-radius:6px;background:#065F46;color:#FFFFFF;font-size:0.72rem;font-weight:800;font-family:'JetBrains Mono',monospace;">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
           <a class="btn" style="background:#D4AF37;color:#08080B;border-color:#D4AF37;font-weight:800;" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
-          <button class="btn" type="button" style="background:#047857;color:#FFFFFF;border-color:rgba(255,255,255,0.2);font-weight:800;" onclick="navigator.clipboard?.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ SOL Copied';">◎ SOL: GG2e...dXoK</button>
+          <button class="btn" id="solCopyBtn" type="button" style="background:#047857;color:#FFFFFF;border-color:rgba(255,255,255,0.2);font-weight:800;">◎ SOL: GG2e...dXoK</button>
         </div>
       </div>
     </header>
@@ -692,7 +693,7 @@
         <div style="margin-top:14px;">
           <div class="metric-label" style="margin-bottom:8px;">EXECUTIVE INTELLIGENCE FINDINGS</div>
           <ul class="findings-list" id="findingsList">
-            <li>Initializing Zoth OSINT v2.0 multi-pivot reconnaissance engine...</li>
+            <li>Initializing Zoth OSINT v2.1 multi-pivot reconnaissance engine...</li>
           </ul>
         </div>
       </div>
@@ -804,7 +805,7 @@
           </button>
           <pre class="mono-box" id="forensicsResultBox" style="margin-bottom:14px;">Select or drop any file above, or click "Analyze Synthetic JPEG EXIF + GPS Evidence Sample".</pre>
 
-          <div class="metric-label" style="margin-bottom:6px;">ZOTH-OSINT v2.0 CLI REFERENCE</div>
+          <div class="metric-label" style="margin-bottom:6px;">ZOTH-OSINT v2.1 CLI REFERENCE</div>
           <pre class="mono-box"># Multi-pivot scan with Obsidian .canvas + OASIS STIX 2.1 export
 zoth-osint scan 1nc0gn30 --canvas /tmp/1nc0gn30.canvas --stix /tmp/1nc0gn30.stix.json
 
@@ -838,7 +839,7 @@ zoth-osint cases</pre>
 
   <script>
     // =========================================================================
-    // ZOTH OSINT v2.0 WORKSTATION CLIENT + DAEMON HYBRID ENGINE
+    // ZOTH OSINT v2.1 WORKSTATION CLIENT + DAEMON HYBRID ENGINE
     // =========================================================================
     const state = {
       target: '1nc0gn30',
@@ -898,6 +899,74 @@ zoth-osint cases</pre>
       const tabTarget = document.querySelector(`.tab-btn[data-tab="${initialTab}"]`);
       if (tabTarget) tabTarget.click();
     }
+
+    // Shareable investigation links (?tab=&target=) — one-shot prefill, no auto-scan
+    const INVESTIGATION_TABS = ['pivotTab', 'arsenalTab', 'dorksTab', 'casesTab', 'courseTab', 'forensicsTab'];
+    let __investigationLinkConsumed = false;
+
+    function applyInvestigationFromURL() {
+      if (__investigationLinkConsumed) return;
+      __investigationLinkConsumed = true;
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) { return; }
+      const t = params.get('target');
+      if (t != null && t !== '' && targetInput) {
+        targetInput.value = t.slice(0, 200);
+        if (targetTypeBadge) targetTypeBadge.textContent = classifyTarget(targetInput.value);
+      }
+    }
+
+    function currentInvestigationTab() {
+      const active = document.querySelector('.tab-btn.active');
+      const tab = active ? active.dataset.tab : '';
+      return INVESTIGATION_TABS.includes(tab) ? tab : 'pivotTab';
+    }
+
+    function copyInvestigationLink() {
+      const q = new URLSearchParams();
+      q.set('tab', currentInvestigationTab());
+      if (targetInput && targetInput.value.trim()) q.set('target', targetInput.value.trim().slice(0, 200));
+      const url = window.location.origin + window.location.pathname + '?' + q.toString();
+      const btn = document.getElementById('copyInvestigationLinkBtn');
+      const flash = (msg) => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      };
+      const done = () => flash('✓ LINK COPIED');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => flash('COPY BLOCKED'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {
+          flash('COPY BLOCKED');
+        }
+        ta.remove();
+      }
+    }
+
+    document.getElementById('copyInvestigationLinkBtn').addEventListener('click', copyInvestigationLink);
+
+    // Delegated static-coin copy (zero inline handlers per audit hardening)
+    document.getElementById('solCopyBtn').addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK').catch(() => {});
+      }
+      const orig = this.textContent;
+      this.textContent = '✓ SOL Copied';
+      setTimeout(() => { this.textContent = orig; }, 2000);
+    });
+
+    applyInvestigationFromURL();
 
     // Quick preset buttons
     document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -963,7 +1032,7 @@ zoth-osint cases</pre>
         const resp = await fetch(`/api/scan?target=${encodeURIComponent(target)}`);
         if (!resp.ok) throw new Error('Daemon offline');
         data = await resp.json();
-        document.getElementById('daemonStatusBadge').textContent = 'DAEMON :8148 v2.0';
+        document.getElementById('daemonStatusBadge').textContent = 'DAEMON :8148 v2.1';
       } catch (_) {
         data = await clientSideFallbackScan(target);
         document.getElementById('daemonStatusBadge').textContent = 'BROWSER EDGE MODE';
@@ -1723,11 +1792,11 @@ zoth-osint cases</pre>
     document.getElementById('exportDossierBtn').addEventListener('click', () => {
       const d = state.scanData || {};
       const md = [
-        `# Zoth OSINT v2.0 Intelligence Dossier: ${d.target || state.target}`,
+        `# Zoth OSINT v2.1 Intelligence Dossier: ${d.target || state.target}`,
         `- **Target Type**: ${(d.type || 'unknown').toUpperCase()}`,
         `- **Timestamp**: ${d.timestamp || new Date().toISOString()}`,
         `- **Case ID**: #${d.case_id || 1}`,
-        `- **Generator**: Zoth OSINT v2.0 (https://nullai.tech)`,
+        `- **Generator**: Zoth OSINT v2.1 (https://nullai.tech)`,
         ``,
         `## Executive Findings`,
         ...(d.findings || []).map((f) => `- ${f}`),

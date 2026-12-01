@@ -20,6 +20,8 @@ Zero-key multi-pivot Open-Source Intelligence (OSINT) engine, 32-tool reconnaiss
    - Audits CNAME delegations over DoH against 23+ dangling SaaS/cloud fingerprints (GitHub Pages, AWS S3, Heroku, Netlify, Fastly, Vercel, Render, Azure App Service, Firebase Hosting).
 5. **32-Tool Local Arsenal Runner (`engine/arsenal_runner.py`)**:
    - Detects installed local binaries (`bbot`, `nuclei`, `katana`, `gitleaks`, `trufflehog`, `subfinder`, `amass`, `sherlock`, `maigret`, `nmap`, `exiftool`, `dig`, etc.) and executes scoped subprocess scans.
+6. **Shareable Investigation Links (`public/index.html`)**:
+   - The `COPY INVESTIGATION LINK` control copies a `?tab=&target=` URL that replays the exact tab and pre-fills the target on open (allowlist-validated, one-shot prefill, never auto-scans).
 
 ---
 

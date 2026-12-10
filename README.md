@@ -1,107 +1,48 @@
 # Zoth OSINT (`zoth-osint`)
 
-Zero-key multi-pivot Open-Source Intelligence (OSINT) engine, 32-tool reconnaissance orchestrator, HTTP workstation (`127.0.0.1:8149`), and JSON-RPC 2.0 Model Context Protocol (MCP) server (`zoth-osint mcp`).
+Zero-key Python OSINT engine, 32-tool recon runner, HTTP workstation, and JSON-RPC 2.0 MCP server.
 
----
+## What It Does
 
-## Core Modules
+- **Multi-Pivot Reconnaissance (`engine/osint_core.py`)**: Classifies `@username`, `domain.tld`, `IPv4`, `email@domain.tld`, Solana/EVM/Bitcoin wallets, and E.164 phone numbers; computes Favicon MurmurHash3 (`mmh3`), SHA-256, and MD5 digests; queries `rdap.org`, `.well-known` manifests (`security.txt`, `/llms.txt`, `atproto-did`, `nostr.json`), Shodan InternetDB, BGP/ASN routes, Bluesky ATProto, ENS, and 14 developer platforms.
+- **Breach & Leak Correlation (`engine/breach_intel.py`)**: Performs SHA-1 5-character prefix k-anonymity lookups against HIBP Pwned Passwords, XposedOrNot/LeakCheck correlation, public Gist/paste checks, and 0–100 risk scoring.
+- **Subdomain Takeover Auditing (`engine/takeover.py`)**: Checks CNAME delegations over DNS-over-HTTPS against 23+ dangling SaaS and cloud fingerprints (GitHub Pages, AWS S3, Heroku, and others).
+- **MITRE ATT&CK Mapping & Case Exports (`engine/mitre_attack.py`, `engine/case_store.py`)**: Maps discovered exposures to MITRE ATT&CK Enterprise techniques (`T1592`, `T1595`, `T1190`, `T1552.001`), persists cases in SQLite (`~/.zoth-osint/cases.db`), and exports OASIS STIX 2.1 (`.stix.json`), GEXF graphs, and Obsidian JSON Canvas (`.canvas`).
+- **32-Tool Runner & MCP Server**: Executes automated recon workflows (`engine/arsenal_runner.py`), serves a local HTTP workstation (`127.0.0.1:8149`), and exposes JSON-RPC 2.0 MCP tools (`zoth-osint mcp`).
 
-1. **Multi-Pivot Reconnaissance Engine (`engine/osint_core.py`)**:
-   - **6-Way Target Classifier**: Classifies `@username`, `domain.tld`, `IPv4`, `email@domain.tld`, `Solana / EVM / Bitcoin wallet`, and ITU-T `E.164` phone numbers.
-   - **Favicon MurmurHash3 (`mmh3`) Fingerprinting**: Computes 32-bit signed MurmurHash3 (`http.favicon.hash:<mmh3>`), SHA-256, and MD5 digests for Shodan, Censys, and FOFA origin pivoting.
-   - **IETF RDAP & `.well-known` Probing**: Queries `rdap.org` structured domain metadata (`DNSSEC`, registrar, status locks) alongside `/.well-known/security.txt`, `/llms.txt`, `/.well-known/atproto-did`, `/.well-known/nostr.json`, and OIDC discovery manifests.
-   - **Decentralized & Developer Identity**: Resolves Bluesky ATProto handles (`did:plc` via `plc.directory`), `.eth` ENS names, HuggingFace Hub repositories, and 14 developer platforms (including GitHub SSH/PGP keys).
-   - **Infrastructure, Blockchain & Telecom**: Queries zero-key Shodan InternetDB (`internetdb.shodan.io`), BGP/ASN routing, Solana/EVM/Bitcoin public JSON-RPC endpoints, and NANPA/E.164 geolocation.
-2. **Breach & Leak Correlation (`engine/breach_intel.py`)**:
-   - SHA-1 5-character prefix k-anonymity range checks against HIBP Pwned Passwords, XposedOrNot/LeakCheck correlation, public Gist/paste checks, and 0-100 risk scoring.
-3. **MITRE ATT&CK Mapping & STIX 2.1 Export (`engine/mitre_attack.py` & `engine/case_store.py`)**:
-   - Maps discovered ports, missing SPF/DMARC policies, and secret exposures to MITRE ATT&CK Enterprise techniques (`T1592`, `T1595`, `T1190`, `T1552.001`, etc.), persists scan history in SQLite (`~/.zoth-osint/cases.db`), and exports OASIS STIX 2.1 bundles (`.stix.json`), GEXF graphs, and Obsidian JSON Canvas (`.canvas`) files.
-4. **Subdomain Takeover Auditor (`engine/takeover.py`)**:
-   - Audits CNAME delegations over DoH against 23+ dangling SaaS/cloud fingerprints (GitHub Pages, AWS S3, Heroku, Netlify, Fastly, Vercel, Render, Azure App Service, Firebase Hosting).
-5. **32-Tool Local Arsenal Runner (`engine/arsenal_runner.py`)**:
-   - Detects installed local binaries (`bbot`, `nuclei`, `katana`, `gitleaks`, `trufflehog`, `subfinder`, `amass`, `sherlock`, `maigret`, `nmap`, `exiftool`, `dig`, etc.) and executes scoped subprocess scans.
-6. **Shareable Investigation Links (`public/index.html`)**:
-   - The `COPY INVESTIGATION LINK` control copies a `?tab=&target=` URL that replays the exact tab and pre-fills the target on open (allowlist-validated, one-shot prefill, never auto-scans).
+## Tech Stack & Structure
 
----
+- **Language & Runtime**: Python 3 (`server.py`, `mcp_server.py`, `engine/`), SQLite case storage
+- **Static Web UI**: `public/index.html` configured for Netlify (`netlify.toml`, `publish = "public"`)
 
-## Installation & Quick Start
+| Path | Role |
+| :--- | :--- |
+| `engine/osint_core.py` | 6-way target classifier, `mmh3` favicon fingerprinting, RDAP, `.well-known`, and InternetDB pivots |
+| `engine/breach_intel.py` | k-anonymity breach correlation, paste checks, and risk scoring |
+| `engine/takeover.py` | DoH CNAME subdomain takeover auditor |
+| `engine/mitre_attack.py` | MITRE ATT&CK Enterprise technique mapper |
+| `engine/case_store.py` | SQLite case store (`~/.zoth-osint/cases.db`) and STIX 2.1 / GEXF / `.canvas` exporters |
+| `engine/arsenal_runner.py` | 32-tool reconnaissance orchestrator |
+| `engine/voice_announcer.py` | Spoken reconnaissance status announcer |
+| `mcp_server.py` | JSON-RPC 2.0 Model Context Protocol server |
+| `server.py` | Local HTTP workstation (`127.0.0.1:8149`) |
+| `bin/zoth-osint` | CLI and MCP entrypoint |
+| `tests/` | Unit tests (`test_zoth_osint.py`, `test_investigation_links.py`) |
+| `OSINT_MASTERCLASS.md` | Reference methodology guide |
+
+## Quickstart
 
 ```bash
 git clone https://github.com/1nc0gn30/zoth-osint.git
 cd zoth-osint
 
-# Start the local web workstation on http://127.0.0.1:8149
-python3 server.py --port 8149
+# Start the local HTTP workstation on http://127.0.0.1:8149
+python3 server.py
 
-# Start the JSON-RPC 2.0 MCP stdio server
-python3 mcp_server.py
+# Or run the CLI / JSON-RPC 2.0 MCP server
+./bin/zoth-osint mcp
 ```
 
 ---
 
-## CLI Reference (`bin/zoth-osint`)
-
-```bash
-# Unified multi-pivot scan with Obsidian .canvas and OASIS STIX 2.1 exports
-./bin/zoth-osint scan 1nc0gn30 --canvas /tmp/1nc0gn30.canvas --stix /tmp/1nc0gn30.stix.json
-
-# Breach & k-anonymity leak reconnaissance
-./bin/zoth-osint breach test@example.com --json
-
-# MITRE ATT&CK Enterprise mapping & defensive countermeasures
-./bin/zoth-osint mitre nullai.tech --json
-
-# Dangling CNAME / subdomain takeover audit
-./bin/zoth-osint takeover nullai.tech --json
-
-# Favicon 32-bit signed MurmurHash3, RDAP, Web3, Wallet, Phone, and Wayback pivots
-./bin/zoth-osint favicon github.com
-./bin/zoth-osint rdap nullai.tech
-./bin/zoth-osint web3 bsky.app
-./bin/zoth-osint wallet TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
-./bin/zoth-osint phone "+1-757-555-0199"
-./bin/zoth-osint wayback nullai.tech
-
-# Inspect local installation status of all 32 open-source OSINT tools
-./bin/zoth-osint arsenal --target nullai.tech
-```
-
----
-
-## Verification & Tests
-
-```bash
-python3 -m pytest -v
-gitleaks detect --source . --no-banner --redact
-```
-
----
-
-## License & Support
-
-- **Open Access**: 100% free and open-source with zero paywalls or locked exports.
-- **Support**: [Buy Us a Coffee via Stripe](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) · **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
-
-Engineered by **Neal Frazier Tech (@1nc0gn30)** ([GitHub (zoth-osint)](https://github.com/1nc0gn30/zoth-osint)) · [NullAI Platform](https://nullai.tech) · [Zoth Studio](https://zoth.nullai.tech)
-
-## Sovereign Surfaces
-
-_Machine-generated surface inventory (docs/tools/layerD_probe.py). Do not hand-edit; re-run the probe instead.
-
-**What it does.** Zoth OSINT Workstation & Masterclass — Zoth OSINT v4.0 — Sovereign Multi-Pivot Reconnaissance & Open-Source OSINT Orchestrator
-
-**Category.** Security & Recon  ·  **Version.** 4.0.0  ·  **Execution type.** `hybrid`
-
-**Architecture & port.** Canonical source: `~/NullAITech/zoth-osint`. Assigned `localPort` **8149** (`http://127.0.0.1:8149`).
-
-**ZothOS CLI usage.**
-
-```bash
-zoth-osint --help     # exit 0
-zoth-osint --json     # exit 0
-```
-
-**Zoth Studio route.** https://zoth.nullai.tech/tools/zoth-osint
-
-_Verified 2026-11-15 across the three install surfaces (`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._
+Engineered by Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech)
